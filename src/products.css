@@ -1,12 +1,12 @@
+
 /* =========================================
-   KHAMARI PREMIUM MARKETPLACE REDESIGN
+   KHAMARI PREMIUM MARKETPLACE
 ========================================= */
 
 .khamari-shop {
   max-width: 1480px;
   margin: 0 auto;
-  padding-top: 28px;
-  padding-bottom: 65px;
+  padding: 28px 0 65px;
   color: #0A1931;
 }
 
@@ -16,7 +16,7 @@
   min-height: 220px;
   padding: 38px 45px;
   border-radius: 18px;
-  background: linear-gradient(115deg, #F6FAFD, #F6FAFD 60%, #F6FAFD);
+  background: #F6FAFD;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -477,68 +477,357 @@
   cursor: pointer;
 }
 
-/* PRODUCT CARDS */
+/* PRODUCT GRID */
 
 .khamari-shop .product-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 19px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
+  align-items: stretch;
+  gap: 18px;
 }
 
+/* PRODUCT CARD */
+
 .khamari-shop .product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
   overflow: hidden;
-  border: 1px solid #e7ede7;
-  border-radius: 13px;
+  border: 1px solid rgba(179,207,229,.72);
+  border-radius: 17px;
   background: #fff;
-  box-shadow: 0 3px 12px rgba(10, 25, 49, .035);
-  transition: transform .22s, box-shadow .22s;
+  box-shadow: 0 5px 18px rgba(10,25,49,.055);
+  animation: kh-product-card-enter .46s cubic-bezier(.2, .7, .25, 1) both;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
 }
 
 .khamari-shop .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(10, 25, 49, .10);
+  transform: translateY(-5px);
+  border-color: #B3CFE5;
+  box-shadow: 0 16px 34px rgba(10,25,49,.12);
 }
 
+.khamari-shop .product-card:nth-child(2) { animation-delay: .04s; }
+.khamari-shop .product-card:nth-child(3) { animation-delay: .08s; }
+.khamari-shop .product-card:nth-child(4) { animation-delay: .12s; }
+.khamari-shop .product-card:nth-child(5) { animation-delay: .16s; }
+.khamari-shop .product-card:nth-child(6) { animation-delay: .20s; }
+
+/* PRODUCT IMAGES - FIXED */
+
 .khamari-shop .product-photo {
-  height: 190px;
   position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 240px;
+  min-height: 240px;
+  padding: 8px;
   overflow: hidden;
-  background: #edf3ed;
+  border-bottom: 1px solid rgba(179,207,229,.55);
+  border-radius: 16px 16px 0 0;
+  background: #F6FAFD;
+  cursor: pointer;
 }
 
 .khamari-shop .product-photo img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform .35s;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  border-radius: 9px;
+  transition: transform .35s ease;
 }
 
 .khamari-shop .product-card:hover .product-photo img {
-  transform: scale(1.045);
+  transform: scale(1.025);
 }
 
+/* PRODUCT INFORMATION */
+
 .khamari-shop .product-info {
-  padding: 14px;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 16px 17px 15px;
+}
+
+.khamari-shop .product-category {
+  margin-bottom: 7px;
+  color: #4A7FA7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
 }
 
 .khamari-shop .product-title {
   display: block;
   width: 100%;
-  text-align: left;
-  font-size: 12px;
-  font-weight: 750;
+  min-height: 42px;
+  margin: 0;
+  padding: 0;
   color: #0A1931;
-  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.42;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.khamari-shop .product-title:hover {
+  color: #4A7FA7;
+}
+
+.khamari-shop .product-description-preview {
+  display: -webkit-box;
+  min-height: 32px;
+  margin: 0;
+  overflow: hidden;
+  color: #718195;
+  font-size: 11px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .khamari-shop .product-farm {
-  margin: 7px 0;
-  font-size: 9px;
+  display: none;
+}
+
+.khamari-shop .rating-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 20px;
+  margin-top: 1px;
+  color: #d49436;
+  font-size: 11px;
+}
+
+.khamari-shop .rating-line span {
   color: #718195;
 }
 
+/* CONTACT INFORMATION */
+
+.khamari-shop .product-contact {
+  display: none !important;
+}
+
+/* PRODUCT BOTTOM */
+
 .khamari-shop .product-bottom {
-  margin-top: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid rgba(179,207,229,.55);
+}
+
+.khamari-shop .product-bottom strong {
+  color: #0A1931;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -.035em;
+}
+
+.khamari-shop .product-unit {
+  color: #718195;
+  font-size: 11px;
+}
+
+.khamari-shop .product-bottom del {
+  display: block;
+  margin-top: 3px;
+  color: #718195;
+  font-size: 10px;
+}
+
+.khamari-shop .add-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #B3CFE5;
+  border-radius: 12px;
+  background: #EAF3F9;
+  color: #1A3D63;
+  transition: transform .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.khamari-shop .add-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.04);
+  background: #1A3D63;
+  color: #fff;
+  box-shadow: 0 7px 15px rgba(26,61,99,.2);
+}
+
+.khamari-shop .save-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 12px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 3px 10px rgba(10,25,49,.08);
+  transition: transform .2s ease, color .2s ease;
+}
+
+.khamari-shop .save-btn:hover {
+  transform: scale(1.08);
+}
+
+/* BADGES */
+
+.khamari-shop .product-badge,
+.khamari-shop .discount-pill,
+.khamari-shop .soldout-pill {
+  font-size: 10px;
+}
+
+.khamari-shop .product-photo .soldout-pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  padding: 10px 16px;
+  transform: translate(-50%,-50%);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  background: #0A1931;
+  color: #F6FAFD;
+  box-shadow: 0 8px 22px rgba(10,25,49,.24);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .09em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.khamari-shop .product-photo.is-sold-out img {
+  filter: grayscale(.32) saturate(.78);
+  opacity: .76;
+}
+
+.khamari-shop .product-photo.is-sold-out::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(10,25,49,.10);
+  pointer-events: none;
+}
+
+.khamari-shop .product-photo .product-badge,
+.khamari-shop .product-photo .discount-pill,
+.khamari-shop .product-photo .save-btn {
+  z-index: 6;
+}
+
+.khamari-shop .add-btn:disabled {
+  width: auto;
+  min-width: 96px;
+  padding: 0 12px;
+  border-color: #B3CFE5;
+  background: #EAF1F6;
+  color: #526579;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* PROMO CODES */
+
+.shop-promo-strip {
+  display: grid;
+  grid-template-columns: minmax(190px, .85fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: center;
+  margin-top: 18px;
+  margin-bottom: 20px;
+  padding: 15px 17px;
+  border: 1px solid #F6FAFD;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #f4faf4, #fff);
+}
+
+.shop-promo-intro {
+  display: grid;
+  gap: 4px;
+}
+
+.shop-promo-intro > span {
+  color: #4A7FA7;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.shop-promo-intro > strong {
+  color: #1A3D63;
+  font-size: 16px;
+}
+
+.shop-promo-intro > small {
+  color: #718195;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.shop-promo-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.shop-promo-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px dashed #B3CFE5;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.shop-promo-card > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.shop-promo-card b {
+  overflow-wrap: anywhere;
+  color: #1A3D63;
+  font-size: 11px;
+  letter-spacing: .4px;
+}
+
+.shop-promo-card small {
+  color: #718195;
+  font-size: 9px;
+}
+
+.shop-promo-card > strong {
+  flex-shrink: 0;
+  color: #4A7FA7;
+  font-size: 11px;
 }
 
 /* EMPTY AND LOAD MORE */
@@ -583,16 +872,25 @@
   color: #718195;
 }
 
+/* ANIMATION */
+
+@keyframes kh-product-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1100px) {
   .shop-layout {
     grid-template-columns: 225px minmax(0, 1fr);
     gap: 17px;
-  }
-
-  .khamari-shop .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -648,15 +946,33 @@
 
   .khamari-shop .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .khamari-shop .product-photo {
-    height: 145px;
+    height: 190px;
+    min-height: 190px;
   }
 
   .khamari-shop .product-info {
-    padding: 10px;
+    padding: 12px;
+  }
+
+  .khamari-shop .product-title {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .khamari-shop .product-bottom strong {
+    font-size: 16px;
+  }
+
+  .shop-promo-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-promo-list {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -665,8 +981,21 @@
     grid-template-columns: 1fr;
   }
 
+  .khamari-shop .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .khamari-shop .product-photo {
-    height: 125px;
+    height: 235px;
+    min-height: 235px;
+  }
+
+  .khamari-shop .product-info {
+    padding: 14px;
+  }
+
+  .khamari-shop .product-contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .shop-sort {
@@ -675,168 +1004,12 @@
   }
 }
 
-
-/* PROMO CODES STRIP */
-.shop-promo-strip {
-  display: grid;
-  grid-template-columns: minmax(190px, .85fr) minmax(0, 2fr);
-  gap: 16px;
-  align-items: center;
-  margin-top: 18px;
-  margin-bottom: 20px;
-  padding: 15px 17px;
-  border: 1px solid #F6FAFD;
-  border-radius: 13px;
-  background: linear-gradient(110deg, #f4faf4, #fff);
-}
-.shop-promo-intro { display: grid; gap: 4px; }
-.shop-promo-intro > span { color: #4A7FA7; font-size: 9px; font-weight: 850; letter-spacing: 1px; }
-.shop-promo-intro > strong { color: #1A3D63; font-size: 16px; }
-.shop-promo-intro > small { color: #718195; font-size: 10px; line-height: 1.5; }
-.shop-promo-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-.shop-promo-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 10px 11px; border: 1px dashed #B3CFE5; border-radius: 9px; background: #fff; }
-.shop-promo-card > div { display: grid; gap: 3px; min-width: 0; }
-.shop-promo-card b { overflow-wrap: anywhere; color: #1A3D63; font-size: 11px; letter-spacing: .4px; }
-.shop-promo-card small { color: #718195; font-size: 9px; }
-.shop-promo-card > strong { flex-shrink: 0; color: #4A7FA7; font-size: 11px; }
-@media (max-width: 760px) {
-  .shop-promo-strip { grid-template-columns: 1fr; }
-  .shop-promo-list { grid-template-columns: 1fr; }
-}
-
-
-/* --------------------------------------------------------------------------
-   Khamari marketplace product-card refresh (November 2026)
-   Full-width centred product photos, consistent information and contact rows.
-   -------------------------------------------------------------------------- */
-.khamari-shop .product-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 20px;
-}
-.khamari-shop .product-card {
-  display: flex; flex-direction: column; width: 100%; min-width: 0; height: 100%;
-  border: 1px solid #F6FAFD; border-radius: 17px; background: #fff;
-  box-shadow: 0 5px 18px rgba(26, 61, 99, .055);
-  animation: kh-product-card-enter .46s cubic-bezier(.2, .7, .25, 1) both;
-  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
-}
-.khamari-shop .product-card:nth-child(2) { animation-delay: .04s; }
-.khamari-shop .product-card:nth-child(3) { animation-delay: .08s; }
-.khamari-shop .product-card:nth-child(4) { animation-delay: .12s; }
-.khamari-shop .product-card:nth-child(5) { animation-delay: .16s; }
-.khamari-shop .product-card:nth-child(6) { animation-delay: .20s; }
-.khamari-shop .product-card:hover { transform: translateY(-5px); border-color: #B3CFE5; box-shadow: 0 16px 34px rgba(26, 61, 99, .12); }
-.khamari-shop .product-photo {
-  display: grid; place-items: center; flex: 0 0 auto; width: 100%; height: 224px; min-height: 224px;
-  padding: 12px; border-bottom: 1px solid #edf2ed; border-radius: 16px 16px 0 0;
-  background: linear-gradient(145deg, #f7faf7 0%, #f0f5f0 100%); cursor: pointer;
-}
-.khamari-shop .product-photo img {
-  display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
-  object-fit: contain; object-position: center center; border-radius: 9px;
-  transition: transform .42s cubic-bezier(.2, .7, .25, 1), filter .3s ease;
-}
-.khamari-shop .product-card:hover .product-photo img { transform: scale(1.035); filter: saturate(1.04); }
-.khamari-shop .product-info { display: flex; flex: 1 1 auto; flex-direction: column; width: 100%; min-width: 0; padding: 16px 17px 15px; }
-.khamari-shop .product-category { margin-bottom: 7px; color: #718195; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
-.khamari-shop .product-title { min-height: 42px; margin: 0; padding: 0; color: #0A1931; font-size: 15px; font-weight: 800; line-height: 1.42; text-align: left; overflow-wrap: anywhere; transition: color .2s ease; }
-.khamari-shop .product-title:hover { color: #1A3D63; }
-.khamari-shop .product-contact {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px 13px;
-  margin: 10px 0 11px; padding: 11px 12px; border: 1px solid #edf2ed; border-radius: 11px; background: #f9fbf9;
-}
-.khamari-shop .product-contact-row { display: flex; align-items: flex-start; min-width: 0; gap: 7px; color: #4A7FA7; }
-.khamari-shop .product-contact-row > svg { flex: 0 0 auto; margin-top: 2px; color: #4A7FA7; }
-.khamari-shop .product-contact-row > span { display: grid; min-width: 0; gap: 2px; }
-.khamari-shop .product-contact-row small { color: #718195; font-size: 9px; font-weight: 700; line-height: 1.3; }
-.khamari-shop .product-contact-row strong, .khamari-shop .product-contact-row a { color: #1A3D63; font-size: 11px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
-.khamari-shop .product-contact-row a:hover { color: #4A7FA7; text-decoration: underline; }
-.khamari-shop .product-contact-row .contact-not-shared { color: #718195; font-size: 10px; font-weight: 600; }
-.khamari-shop .product-contact-address { grid-column: 1 / -1; }
-.khamari-shop .product-contact-address strong { font-weight: 600; }
-.khamari-shop .product-farm { display: none; }
-.khamari-shop .rating-line { display: flex; align-items: center; gap: 5px; min-height: 20px; margin-top: 1px; color: #d49436; font-size: 11px; }
-.khamari-shop .rating-line span { color: #718195; }
-.khamari-shop .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 13px; border-top: 1px solid #edf2ed; }
-.khamari-shop .product-bottom strong { color: #0A1931; font-size: 20px; font-weight: 850; letter-spacing: -.035em; }
-.khamari-shop .product-unit { color: #718195; font-size: 11px; }
-.khamari-shop .product-bottom del { display: block; margin-top: 3px; color: #718195; font-size: 10px; }
-.khamari-shop .add-btn { width: 42px; height: 42px; border: 1px solid #B3CFE5; border-radius: 12px; background: #eff7f0; color: #1A3D63; transition: transform .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease; }
-.khamari-shop .add-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.04); background: #1A3D63; color: #fff; box-shadow: 0 7px 15px rgba(26, 61, 99, .2); }
-.khamari-shop .save-btn { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.82); border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 3px 10px rgba(10, 25, 49, .08); transition: transform .2s ease, color .2s ease; }
-.khamari-shop .save-btn:hover { transform: scale(1.08); }
-.khamari-shop .product-badge, .khamari-shop .discount-pill, .khamari-shop .soldout-pill { font-size: 10px; }
-@keyframes kh-product-card-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 760px) {
-  .khamari-shop .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .khamari-shop .product-photo { height: 178px; min-height: 178px; padding: 9px; }
-  .khamari-shop .product-info { padding: 12px; }
-  .khamari-shop .product-title { min-height: 40px; font-size: 13px; }
-  .khamari-shop .product-contact { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 9px; }
-  .khamari-shop .product-contact-address { grid-column: auto; }
-  .khamari-shop .product-bottom strong { font-size: 16px; }
-}
-@media (max-width: 420px) {
-  .khamari-shop .product-grid { grid-template-columns: minmax(0, 1fr); }
-  .khamari-shop .product-photo { height: 205px; min-height: 205px; }
-  .khamari-shop .product-info { padding: 14px; }
-  .khamari-shop .product-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .khamari-shop .product-contact-address { grid-column: 1 / -1; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .khamari-shop .product-card, .khamari-shop .product-photo img, .khamari-shop .add-btn, .khamari-shop .save-btn { animation: none !important; transition: none !important; }
-}
-
-
-/* Palette-aligned product-first card treatment for the alternate catalogue layout. */
-.khamari-shop .product-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: 18px; }
-.khamari-shop .product-card { border-color: rgba(179,207,229,.72); background: #fff; box-shadow: 0 5px 18px rgba(10,25,49,.055); }
-.khamari-shop .product-card:hover { border-color: #B3CFE5; box-shadow: 0 16px 34px rgba(10,25,49,.12); }
-.khamari-shop .product-photo { height: 218px; min-height: 218px; padding: 10px; background: #F6FAFD; border-color: rgba(179,207,229,.55); }
-.khamari-shop .product-photo img { object-fit: contain; object-position: center; }
-.khamari-shop .product-category { color: #4A7FA7; }
-.khamari-shop .product-title { color: #0A1931; }
-.khamari-shop .product-title:hover { color: #4A7FA7; }
-.khamari-shop .product-description-preview { display: -webkit-box; min-height: 32px; margin: 0; overflow: hidden; color: #718195; font-size: 11px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-.khamari-shop .animal-card-meta span { background: #F6FAFD; border: 1px solid #B3CFE5; color: #1A3D63; }
-.khamari-shop .product-contact { display: none !important; }
-.khamari-shop .product-bottom { border-top-color: rgba(179,207,229,.55); }
-.khamari-shop .product-bottom strong { color: #0A1931; }
-.khamari-shop .add-btn { border-color: #B3CFE5; background: #EAF3F9; color: #1A3D63; }
-.khamari-shop .add-btn:hover:not(:disabled) { background: #1A3D63; color: #fff; }
-@media (max-width: 760px) {
-  .khamari-shop .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-  .khamari-shop .product-photo { height: 170px; min-height: 170px; }
-}
-@media (max-width: 420px) {
-  .khamari-shop .product-grid { grid-template-columns: minmax(0,1fr); }
-  .khamari-shop .product-photo { height: 210px; min-height: 210px; }
-}
-
-
-/* Sold-out state for the Products page card grid. */
-.khamari-shop .product-photo { position: relative; isolation: isolate; }
-.khamari-shop .product-photo.is-sold-out img { filter: grayscale(.32) saturate(.78); opacity: .76; }
-.khamari-shop .product-photo.is-sold-out::after {
-  content: ""; position: absolute; inset: 0; z-index: 1;
-  background: rgba(10,25,49,.10); pointer-events: none;
-}
-.khamari-shop .product-photo .soldout-pill {
-  position: absolute; top: 50%; left: 50%; z-index: 5;
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 112px; padding: 10px 16px; transform: translate(-50%,-50%);
-  border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
-  background: #0A1931; color: #F6FAFD;
-  box-shadow: 0 8px 22px rgba(10,25,49,.24);
-  font-size: 11px; font-weight: 850; letter-spacing: .09em;
-  line-height: 1; text-transform: uppercase; pointer-events: none;
-}
-.khamari-shop .product-photo .product-badge,
-.khamari-shop .product-photo .discount-pill,
-.khamari-shop .product-photo .save-btn { z-index: 6; }
-.khamari-shop .add-btn:disabled {
-  width: auto; min-width: 96px; padding: 0 12px;
-  border-color: #B3CFE5; background: #EAF1F6; color: #526579;
-  cursor: not-allowed; opacity: 1;
+  .khamari-shop .product-card,
+  .khamari-shop .product-photo img,
+  .khamari-shop .add-btn,
+  .khamari-shop .save-btn {
+    animation: none !important;
+    transition: none !important;
+  }
 }
