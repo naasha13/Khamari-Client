@@ -95,7 +95,7 @@ export default function ShopLayout({
           <Brand />
 
           {/* MAIN NAVIGATION */}
-          <nav className={main-nav ${mobileMenu ? 'nav-open' : ''}}>
+          <nav className={`main-nav ${mobileMenu ? 'nav-open' : ''}`}>
 
             <a
               href="#home"
