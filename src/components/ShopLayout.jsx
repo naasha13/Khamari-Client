@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   Check,
@@ -157,7 +158,7 @@ export default function ShopLayout({
             >
 
               <a
-                href={#${dashboardRoute}}
+                href={`#${dashboardRoute}`}
                 onClick={(e) => {
                   e.preventDefault();
                   goTo(dashboardRoute);
